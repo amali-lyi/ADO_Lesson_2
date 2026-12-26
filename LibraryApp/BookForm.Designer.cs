@@ -43,73 +43,78 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(23, 22);
+            label1.Location = new Point(20, 16);
             label1.Name = "label1";
-            label1.Size = new Size(98, 20);
+            label1.Size = new Size(77, 15);
             label1.TabIndex = 0;
             label1.Text = "Назва книги:";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(23, 77);
+            label2.Location = new Point(20, 58);
             label2.Name = "label2";
-            label2.Size = new Size(69, 20);
+            label2.Size = new Size(55, 15);
             label2.TabIndex = 1;
             label2.Text = "Вартість:";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(23, 141);
+            label3.Location = new Point(20, 106);
             label3.Name = "label3";
-            label3.Size = new Size(107, 20);
+            label3.Size = new Size(83, 15);
             label3.TabIndex = 2;
             label3.Text = "Дата видання:";
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(23, 200);
+            label4.Location = new Point(20, 150);
             label4.Name = "label4";
-            label4.Size = new Size(54, 20);
+            label4.Size = new Size(43, 15);
             label4.TabIndex = 3;
             label4.Text = "Автор:";
             // 
             // txtBoxTitle
             // 
-            txtBoxTitle.Location = new Point(29, 47);
+            txtBoxTitle.Location = new Point(25, 35);
+            txtBoxTitle.Margin = new Padding(3, 2, 3, 2);
             txtBoxTitle.Name = "txtBoxTitle";
-            txtBoxTitle.Size = new Size(250, 27);
+            txtBoxTitle.Size = new Size(219, 23);
             txtBoxTitle.TabIndex = 4;
             // 
             // txtBoxPrice
             // 
-            txtBoxPrice.Location = new Point(29, 111);
+            txtBoxPrice.Location = new Point(25, 83);
+            txtBoxPrice.Margin = new Padding(3, 2, 3, 2);
             txtBoxPrice.Name = "txtBoxPrice";
-            txtBoxPrice.Size = new Size(250, 27);
+            txtBoxPrice.Size = new Size(219, 23);
             txtBoxPrice.TabIndex = 5;
             // 
             // dateTimePublish
             // 
-            dateTimePublish.Location = new Point(29, 170);
+            dateTimePublish.Location = new Point(25, 128);
+            dateTimePublish.Margin = new Padding(3, 2, 3, 2);
             dateTimePublish.Name = "dateTimePublish";
-            dateTimePublish.Size = new Size(250, 27);
+            dateTimePublish.Size = new Size(219, 23);
             dateTimePublish.TabIndex = 6;
             // 
             // comboBoxAuthor
             // 
             comboBoxAuthor.FormattingEnabled = true;
-            comboBoxAuthor.Location = new Point(31, 236);
+            comboBoxAuthor.Location = new Point(27, 177);
+            comboBoxAuthor.Margin = new Padding(3, 2, 3, 2);
             comboBoxAuthor.Name = "comboBoxAuthor";
-            comboBoxAuthor.Size = new Size(248, 28);
+            comboBoxAuthor.Size = new Size(218, 23);
             comboBoxAuthor.TabIndex = 7;
             // 
             // btnOk
             // 
-            btnOk.Location = new Point(32, 345);
+            btnOk.Location = new Point(28, 259);
+            btnOk.Margin = new Padding(3, 2, 3, 2);
             btnOk.Name = "btnOk";
-            btnOk.Size = new Size(94, 29);
+            btnOk.Size = new Size(82, 22);
             btnOk.TabIndex = 8;
             btnOk.Text = "OK";
             btnOk.UseVisualStyleBackColor = true;
@@ -117,9 +122,10 @@
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(185, 345);
+            btnCancel.Location = new Point(162, 259);
+            btnCancel.Margin = new Padding(3, 2, 3, 2);
             btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(94, 29);
+            btnCancel.Size = new Size(82, 22);
             btnCancel.TabIndex = 9;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = true;
@@ -127,9 +133,9 @@
             // 
             // BookForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(311, 397);
+            ClientSize = new Size(617, 353);
             Controls.Add(btnCancel);
             Controls.Add(btnOk);
             Controls.Add(comboBoxAuthor);
@@ -140,6 +146,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "BookForm";
             Text = "BookForm";
             Load += BookForm_Load;

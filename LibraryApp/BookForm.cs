@@ -1,80 +1,106 @@
 ﻿using LibraryApp.Models;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Configuration;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+using System.Globalization;
 
 namespace LibraryApp
 {
-
     public partial class BookForm : Form
     {
         private readonly Book book;
-        string connectionString;
+        private string connectionString = string.Empty;
+
         public BookForm(Book book)
         {
             InitializeComponent();
             this.book = book;
-            txtBoxTitle.Text = book.Title;
-            txtBoxPrice.Text = book.Price.ToString();
+
+            txtBoxTitle.Text = book.Title ?? string.Empty;
+            txtBoxPrice.Text = book.Price > 0 ? book.Price.ToString(CultureInfo.CurrentCulture) : string.Empty;
+
             if (book.PublishedDate > DateTimePicker.MinimumDateTime && book.PublishedDate < DateTimePicker.MaximumDateTime)
                 dateTimePublish.Value = book.PublishedDate;
             else
                 dateTimePublish.Value = DateTime.Now;
-            comboBoxAuthor.SelectedValue = book.AuthorId;
-            
         }
 
         private void btnOk_Click(object sender, EventArgs e)
         {
-            if (comboBoxAuthor.SelectedIndex != -1)
+            if (string.IsNullOrWhiteSpace(txtBoxTitle.Text))
             {
-                book.Title = txtBoxTitle.Text;
-                book.Price = decimal.Parse(txtBoxPrice.Text);
-                book.PublishedDate = dateTimePublish.Value;
-                book.AuthorId = (int)comboBoxAuthor.SelectedValue;
-                DialogResult = DialogResult.OK;
+                MessageBox.Show("Введіть назву книги!");
+                return;
             }
-            else
+
+            string priceText = txtBoxPrice.Text.Trim().Replace(',', '.');
+            if (!decimal.TryParse(priceText, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal price) || price < 0)
+            {
+                MessageBox.Show("Введіть коректну вартість книги!");
+                return;
+            }
+
+            if (comboBoxAuthor.SelectedIndex == -1 || comboBoxAuthor.SelectedValue == null)
             {
                 MessageBox.Show("Виберіть автора!");
+                return;
             }
+
+            book.Title = txtBoxTitle.Text.Trim();
+            book.Price = price;
+            book.PublishedDate = dateTimePublish.Value;
+            book.AuthorId = Convert.ToInt32(comboBoxAuthor.SelectedValue);
+            DialogResult = DialogResult.OK;
         }
 
         private void BookForm_Load(object sender, EventArgs e)
         {
             connectionString = ConfigurationManager.ConnectionStrings["MyConnectionString"].ConnectionString;
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            List<Author> authors = new List<Author>();
+            SqlConnection connection = null;
+
+            try
             {
-                List<Author> authors = new List<Author>();
+                connection = new SqlConnection(connectionString);
                 connection.Open();
-                string query = "select * from Authors";
+
+                string query = "SELECT Id, FirstName, LastName, DateOfBirth FROM Authors";
                 using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlDataReader reader = command.ExecuteReader())
                 {
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    while (reader.Read())
                     {
-                        while (reader.Read())
+                        Author author = new Author
                         {
-                            Author author = new Author();
-                            author.Id = reader.GetInt32(0);
-                            author.FirstName = reader.GetString(1);
-                            author.LastName = reader.GetString(2);
-                            author.DateofBirth = reader.GetDateTime(3);
-                            authors.Add(author);
-
-
-                        }
-                        comboBoxAuthor.DataSource = null;
-                        comboBoxAuthor.DisplayMember = "Fullname";
-                        comboBoxAuthor.ValueMember = "Id";
-                        comboBoxAuthor.DataSource = authors;
+                            Id = reader.GetInt32(0),
+                            FirstName = reader.GetString(1),
+                            LastName = reader.GetString(2),
+                            DateofBirth = reader.GetDateTime(3)
+                        };
+                        authors.Add(author);
                     }
                 }
+
+                comboBoxAuthor.DataSource = null;
+                comboBoxAuthor.DisplayMember = "Fullname";
+                comboBoxAuthor.ValueMember = "Id";
+                comboBoxAuthor.DataSource = authors;
+
+                if (book.AuthorId > 0 && authors.Any(a => a.Id == book.AuthorId))
+                {
+                    comboBoxAuthor.SelectedValue = book.AuthorId;
+                }
+                else if (comboBoxAuthor.Items.Count > 0)
+                {
+                    comboBoxAuthor.SelectedIndex = 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Помилка завантаження авторів: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                connection?.Close();
             }
         }
 

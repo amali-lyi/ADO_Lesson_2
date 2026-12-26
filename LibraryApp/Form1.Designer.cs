@@ -56,10 +56,11 @@
             // 
             tabControl1.Controls.Add(tabPageAuthors);
             tabControl1.Controls.Add(tabPageBooks);
-            tabControl1.Location = new Point(-3, 62);
+            tabControl1.Location = new Point(-3, 46);
+            tabControl1.Margin = new Padding(3, 2, 3, 2);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(858, 443);
+            tabControl1.Size = new Size(751, 332);
             tabControl1.TabIndex = 0;
             // 
             // tabPageAuthors
@@ -69,19 +70,21 @@
             tabPageAuthors.Controls.Add(btnEditAuthor);
             tabPageAuthors.Controls.Add(btnAddAuthor);
             tabPageAuthors.Controls.Add(dataGridViewAuthors);
-            tabPageAuthors.Location = new Point(4, 29);
+            tabPageAuthors.Location = new Point(4, 24);
+            tabPageAuthors.Margin = new Padding(3, 2, 3, 2);
             tabPageAuthors.Name = "tabPageAuthors";
-            tabPageAuthors.Padding = new Padding(3);
-            tabPageAuthors.Size = new Size(850, 410);
+            tabPageAuthors.Padding = new Padding(3, 2, 3, 2);
+            tabPageAuthors.Size = new Size(743, 304);
             tabPageAuthors.TabIndex = 0;
             tabPageAuthors.Text = "Authors";
             tabPageAuthors.UseVisualStyleBackColor = true;
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(381, 369);
+            btnSearch.Location = new Point(333, 277);
+            btnSearch.Margin = new Padding(3, 2, 3, 2);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(94, 29);
+            btnSearch.Size = new Size(82, 22);
             btnSearch.TabIndex = 4;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = true;
@@ -89,9 +92,10 @@
             // 
             // btnDeleteAuthor
             // 
-            btnDeleteAuthor.Location = new Point(260, 369);
+            btnDeleteAuthor.Location = new Point(228, 277);
+            btnDeleteAuthor.Margin = new Padding(3, 2, 3, 2);
             btnDeleteAuthor.Name = "btnDeleteAuthor";
-            btnDeleteAuthor.Size = new Size(94, 29);
+            btnDeleteAuthor.Size = new Size(82, 22);
             btnDeleteAuthor.TabIndex = 3;
             btnDeleteAuthor.Text = "Delete";
             btnDeleteAuthor.UseVisualStyleBackColor = true;
@@ -99,9 +103,10 @@
             // 
             // btnEditAuthor
             // 
-            btnEditAuthor.Location = new Point(148, 369);
+            btnEditAuthor.Location = new Point(130, 277);
+            btnEditAuthor.Margin = new Padding(3, 2, 3, 2);
             btnEditAuthor.Name = "btnEditAuthor";
-            btnEditAuthor.Size = new Size(94, 29);
+            btnEditAuthor.Size = new Size(82, 22);
             btnEditAuthor.TabIndex = 2;
             btnEditAuthor.Text = "Edit";
             btnEditAuthor.UseVisualStyleBackColor = true;
@@ -109,9 +114,10 @@
             // 
             // btnAddAuthor
             // 
-            btnAddAuthor.Location = new Point(32, 369);
+            btnAddAuthor.Location = new Point(28, 277);
+            btnAddAuthor.Margin = new Padding(3, 2, 3, 2);
             btnAddAuthor.Name = "btnAddAuthor";
-            btnAddAuthor.Size = new Size(94, 29);
+            btnAddAuthor.Size = new Size(82, 22);
             btnAddAuthor.TabIndex = 1;
             btnAddAuthor.Text = "Add";
             btnAddAuthor.UseVisualStyleBackColor = true;
@@ -120,10 +126,11 @@
             // dataGridViewAuthors
             // 
             dataGridViewAuthors.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewAuthors.Location = new Point(11, 21);
+            dataGridViewAuthors.Location = new Point(10, 16);
+            dataGridViewAuthors.Margin = new Padding(3, 2, 3, 2);
             dataGridViewAuthors.Name = "dataGridViewAuthors";
             dataGridViewAuthors.RowHeadersWidth = 51;
-            dataGridViewAuthors.Size = new Size(818, 330);
+            dataGridViewAuthors.Size = new Size(716, 248);
             dataGridViewAuthors.TabIndex = 0;
             // 
             // tabPageBooks
@@ -133,37 +140,41 @@
             tabPageBooks.Controls.Add(btnEditBook);
             tabPageBooks.Controls.Add(btnAddBook);
             tabPageBooks.Controls.Add(dataGridViewBooks);
-            tabPageBooks.Location = new Point(4, 29);
+            tabPageBooks.Location = new Point(4, 24);
+            tabPageBooks.Margin = new Padding(3, 2, 3, 2);
             tabPageBooks.Name = "tabPageBooks";
-            tabPageBooks.Padding = new Padding(3);
-            tabPageBooks.Size = new Size(850, 410);
+            tabPageBooks.Padding = new Padding(3, 2, 3, 2);
+            tabPageBooks.Size = new Size(743, 304);
             tabPageBooks.TabIndex = 1;
             tabPageBooks.Text = "Books";
             tabPageBooks.UseVisualStyleBackColor = true;
             // 
             // btnSerch
             // 
-            btnSerch.Location = new Point(371, 376);
+            btnSerch.Location = new Point(325, 282);
+            btnSerch.Margin = new Padding(3, 2, 3, 2);
             btnSerch.Name = "btnSerch";
-            btnSerch.Size = new Size(94, 29);
+            btnSerch.Size = new Size(82, 22);
             btnSerch.TabIndex = 5;
             btnSerch.Text = "Search";
             btnSerch.UseVisualStyleBackColor = true;
             // 
             // btnDeleteBook
             // 
-            btnDeleteBook.Location = new Point(248, 375);
+            btnDeleteBook.Location = new Point(217, 281);
+            btnDeleteBook.Margin = new Padding(3, 2, 3, 2);
             btnDeleteBook.Name = "btnDeleteBook";
-            btnDeleteBook.Size = new Size(94, 29);
+            btnDeleteBook.Size = new Size(82, 22);
             btnDeleteBook.TabIndex = 4;
             btnDeleteBook.Text = "Delete";
             btnDeleteBook.UseVisualStyleBackColor = true;
             // 
             // btnEditBook
             // 
-            btnEditBook.Location = new Point(127, 375);
+            btnEditBook.Location = new Point(111, 281);
+            btnEditBook.Margin = new Padding(3, 2, 3, 2);
             btnEditBook.Name = "btnEditBook";
-            btnEditBook.Size = new Size(94, 29);
+            btnEditBook.Size = new Size(82, 22);
             btnEditBook.TabIndex = 3;
             btnEditBook.Text = "Edit";
             btnEditBook.UseVisualStyleBackColor = true;
@@ -171,9 +182,10 @@
             // 
             // btnAddBook
             // 
-            btnAddBook.Location = new Point(11, 375);
+            btnAddBook.Location = new Point(10, 281);
+            btnAddBook.Margin = new Padding(3, 2, 3, 2);
             btnAddBook.Name = "btnAddBook";
-            btnAddBook.Size = new Size(94, 29);
+            btnAddBook.Size = new Size(82, 22);
             btnAddBook.TabIndex = 2;
             btnAddBook.Text = "Add";
             btnAddBook.UseVisualStyleBackColor = true;
@@ -182,33 +194,36 @@
             // dataGridViewBooks
             // 
             dataGridViewBooks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewBooks.Location = new Point(9, 8);
+            dataGridViewBooks.Location = new Point(8, 6);
+            dataGridViewBooks.Margin = new Padding(3, 2, 3, 2);
             dataGridViewBooks.Name = "dataGridViewBooks";
             dataGridViewBooks.RowHeadersWidth = 51;
-            dataGridViewBooks.Size = new Size(835, 349);
+            dataGridViewBooks.Size = new Size(731, 262);
             dataGridViewBooks.TabIndex = 0;
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(193, 12);
+            txtSearch.Location = new Point(169, 9);
+            txtSearch.Margin = new Padding(3, 2, 3, 2);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(409, 27);
+            txtSearch.Size = new Size(358, 23);
             txtSearch.TabIndex = 1;
             // 
             // labelSearch
             // 
             labelSearch.AutoSize = true;
-            labelSearch.Location = new Point(12, 15);
+            labelSearch.Location = new Point(10, 11);
             labelSearch.Name = "labelSearch";
-            labelSearch.Size = new Size(146, 20);
+            labelSearch.Size = new Size(116, 15);
             labelSearch.TabIndex = 2;
             labelSearch.Text = "Enter author or book";
             // 
             // btnLoadData
             // 
-            btnLoadData.Location = new Point(715, -3);
+            btnLoadData.Location = new Point(626, -2);
+            btnLoadData.Margin = new Padding(3, 2, 3, 2);
             btnLoadData.Name = "btnLoadData";
-            btnLoadData.Size = new Size(94, 78);
+            btnLoadData.Size = new Size(82, 58);
             btnLoadData.TabIndex = 3;
             btnLoadData.Text = "Load data";
             btnLoadData.UseVisualStyleBackColor = true;
@@ -216,23 +231,25 @@
             // 
             // listViewInfo
             // 
-            listViewInfo.Location = new Point(861, 112);
+            listViewInfo.Location = new Point(753, 84);
+            listViewInfo.Margin = new Padding(3, 2, 3, 2);
             listViewInfo.Name = "listViewInfo";
-            listViewInfo.Size = new Size(423, 330);
+            listViewInfo.Size = new Size(371, 248);
             listViewInfo.TabIndex = 4;
             listViewInfo.UseCompatibleStateImageBehavior = false;
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.GradientActiveCaption;
-            ClientSize = new Size(1296, 508);
+            ClientSize = new Size(1105, 585);
             Controls.Add(listViewInfo);
             Controls.Add(btnLoadData);
             Controls.Add(labelSearch);
             Controls.Add(txtSearch);
             Controls.Add(tabControl1);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "Form1";
             Text = "Library app";
             Load += Form1_Load;
